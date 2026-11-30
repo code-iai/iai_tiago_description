@@ -992,7 +992,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/torso/torso_lift_collision_core.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/torso/torso_lift_collision_core.dae" scale="1 1 1"/>
       </geometry>
       <material name="LightGrey"/>
     </collision>
@@ -1000,7 +1000,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="-0.131 0.17 -0.02556"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/torso/torso_lift_collision_shoulder.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/torso/torso_lift_collision_shoulder.dae" scale="1 1 1"/>
       </geometry>
       <material name="LightGrey"/>
     </collision>
@@ -1008,14 +1008,14 @@
     <collision>
       <origin rpy="0 0 0" xyz="-0.131 -0.19 -0.02556"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/torso/torso_lift_collision_shoulder.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/torso/torso_lift_collision_shoulder.dae" scale="1 1 1"/>
       </geometry>
       <material name="LightGrey"/>
     </collision>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/torso/torso_lift_collision_neck.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/torso/torso_lift_collision_neck.dae" scale="1 1 1"/>
       </geometry>
       <material name="LightGrey"/>
     </collision>
@@ -1049,7 +1049,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_1_collision.stl" scale="1 -1 -1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_1_collision.dae" scale="1 -1 -1"/>
       </geometry>
     </collision>
   </link>
@@ -1080,7 +1080,7 @@
       <!-- <origin xyz="0 0 0" rpy="${180 * deg_to_rad} ${0 * deg_to_rad} ${-90 * deg_to_rad}" /> -->
       <origin rpy="0.0 0.0 0.0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_2_collision.stl" scale="1 1 -1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_2_collision.dae" scale="1 1 -1"/>
       </geometry>
     </collision>
   </link>
@@ -1109,7 +1109,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_3_collision.stl" scale="1 1 -1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_3_collision.dae" scale="1 1 -1"/>
       </geometry>
     </collision>
   </link>
@@ -1139,7 +1139,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_4_collision.stl" scale="-1 -1 -1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_4_collision.dae" scale="-1 -1 -1"/>
       </geometry>
     </collision>
   </link>
@@ -1201,7 +1201,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_5_collision-wrist-2017.stl" scale="-1 -1 -1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_5_collision-wrist-2017.dae" scale="-1 -1 -1"/>
       </geometry>
     </collision>
   </link>
@@ -1230,7 +1230,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_6_collision-wrist-2017.stl" scale="-1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_6_collision-wrist-2017.dae" scale="-1 1 1"/>
       </geometry>
     </collision>
   </link>
@@ -1306,11 +1306,14 @@
     <child link="arm_left_tool_link"/>
     <origin rpy="1.5707963267948966 1.5707963267948966 3.141592653589793" xyz="0 0 -0.0615"/>
   </joint>
+  <!--Dummy joint/link to prevent error with mimic joint
+    See https://github.com/ros-controls/gazebo_ros2_control/issues/173
+    -->
   <link name="gripper_left_base_link">
     <inertial>
-      <origin rpy="0 0 0" xyz="8.625E-08 -4.6583E-06 0.03145"/>
-      <mass value="0.22652"/>
-      <inertia ixx="0.00020005" ixy="-4.2442E-10" ixz="-2.9069E-10" iyy="0.00017832" iyz="-3.4402E-08" izz="0.00013478"/>
+      <mass value="0.636951"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000380" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.001110" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.001171"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
@@ -1335,58 +1338,58 @@
   <joint name="gripper_left_grasping_frame_joint" type="fixed">
     <parent link="gripper_left_base_link"/>
     <child link="gripper_left_grasping_frame"/>
-    <origin rpy="0 -1.5708 0" xyz="0 0 0.14"/>
+    <origin rpy="0 -1.5708 0" xyz="0 0 0.11"/>
   </joint>
   <link name="gripper_left_grasping_frame"/>
   <!-- Grasping frame Y -->
   <joint name="gripper_left_grasping_frame_Y_joint" type="fixed">
     <parent link="gripper_left_base_link"/>
     <child link="gripper_left_grasping_frame_Y"/>
-    <origin rpy="1.5708 0 0" xyz="0 0 0.14"/>
+    <origin rpy="1.5708 0 0" xyz="0 0 0.11"/>
   </joint>
   <link name="gripper_left_grasping_frame_Y"/>
   <!-- Grasping frame Z -->
   <joint name="gripper_left_grasping_frame_Z_joint" type="fixed">
     <parent link="gripper_left_base_link"/>
     <child link="gripper_left_grasping_frame_Z"/>
-    <origin rpy="0 0 0" xyz="0 0 0.14"/>
+    <origin rpy="0 0 0" xyz="0 0 0.11"/>
   </joint>
   <link name="gripper_left_grasping_frame_Z"/>
   <link name="gripper_left_coupler_link">
     <visual>
-      <origin rpy="0 0 0" xyz="0 0 0.0135"/>
+      <origin rpy="3.1416 0 0" xyz="0 0 0.0"/>
       <geometry>
-        <cylinder length="0.027" radius="0.0375"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/pal_robotiq_coupling.stl"/>
       </geometry>
       <material name="">
-        <color rgba="0.09 0.09 0.09 1.0"/>
+        <color rgba="0 0 0 1"/>
       </material>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0.0135"/>
+      <origin rpy="3.1416 0 0" xyz="0 0 0.0"/>
       <geometry>
-        <cylinder length="0.027" radius="0.0375"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/pal_robotiq_coupling.stl"/>
       </geometry>
     </collision>
     <inertial>
-      <mass value="0.10"/>
-      <origin rpy="0 0 0" xyz="0.0 0.0 0.0135"/>
-      <inertia ixx="0.0000412" ixy="0.0" ixz="0.0" iyy="0.0000412" iyz="0.0" izz="0.0000703"/>
+      <mass value="0.2"/>
+      <origin xyz="0.0 0.0 -0.01"/>
+      <inertia ixx="0.000001" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000001"/>
     </inertial>
   </link>
   <gazebo reference="gripper_left_coupler_link">
-    <material>Gazebo/FlatBlack</material>
+    <material>Gazebo/DarkGrey</material>
   </gazebo>
   <link name="gripper_left_left_outer_knuckle">
     <inertial>
-      <origin rpy="0 0 0" xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331"/>
-      <mass value="0.00853198276973456"/>
-      <inertia ixx="2.89328108496468E-06" ixy="-1.57935047237397E-19" ixz="-1.93980378593255E-19" iyy="1.86719750325683E-06" iyz="-1.21858577871576E-06" izz="1.21905238907251E-06"/>
+      <mass value="0.018491"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000009" ixy="-0.000001" ixz="0.000000" iyx="-0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000010"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_outer_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
@@ -1395,20 +1398,20 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_outer_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
   <link name="gripper_left_left_outer_finger">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.00030115855001899 0.0373907951953854 -0.0208027427000385"/>
-      <mass value="0.022614240507152"/>
-      <inertia ixx="1.52518312458174E-05" ixy="9.76583423954399E-10" ixz="-5.43838577022588E-10" iyy="6.17694243867776E-06" iyz="6.78636130740228E-06" izz="1.16494917907219E-05"/>
+      <mass value="0.027309"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000003" ixy="-0.000002" ixz="0.000000" iyx="-0.000002" iyy="0.000021" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000020"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_outer_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -1417,7 +1420,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_outer_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -1426,14 +1429,14 @@
   </gazebo>
   <link name="gripper_left_left_inner_finger">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.000299999999999317 0.0160078233491243 -0.0136945669206257"/>
-      <mass value="0.0104003125914103"/>
-      <inertia ixx="2.71909453810972E-06" ixy="1.35402465472579E-21" ixz="-7.1817349065269E-22" iyy="7.69100314106116E-07" iyz="6.74715432769696E-07" izz="2.30315190420171E-06"/>
+      <mass value="0.019555"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000002" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000006"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_inner_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -1442,7 +1445,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_inner_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -1469,7 +1472,7 @@
     <kd>100.0</kd>
     <fdir1>1 0 0</fdir1>
     <maxVel>0.0</maxVel>
-    <minDepth>0.01</minDepth>
+    <minDepth>0.02</minDepth>
     <maxContacts>10</maxContacts>
     <material>Gazebo/DarkGrey</material>
   </gazebo>
@@ -1477,32 +1480,37 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <box size="0.027 0.065 0.0075"/>
+        <box size="0.022 0.00635 0.0375"/>
       </geometry>
       <material name="">
-        <color rgba="0.9 0.9 0.9 1"/>
+        <color rgba="0. 0. 0. 1"/>
       </material>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <box size="0.03 0.07 0.0075"/>
+        <box size="0.022 0.00635 0.0375"/>
       </geometry>
       <material name="">
         <color rgba="0.9 0.0 0.0 1"/>
       </material>
     </collision>
+    <inertial>
+      <mass value="0.019555"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000002" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000006"/>
+    </inertial>
   </link>
   <link name="gripper_left_left_inner_knuckle">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.000123011831763771 0.0507850843201817 0.00103968640075166"/>
-      <mass value="0.0271177346495152"/>
-      <inertia ixx="2.61910379223783E-05" ixy="-2.43616858946494E-07" ixz="-6.37789906117123E-09" iyy="2.8270243746167E-06" iyz="-5.37200748039765E-07" izz="2.83695868220296E-05"/>
+      <mass value="0.029951"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000039" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000035"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_inner_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -1511,7 +1519,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_inner_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -1527,14 +1535,14 @@
   </gazebo>
   <link name="gripper_left_right_outer_knuckle">
     <inertial>
-      <origin rpy="0 0 0" xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331"/>
-      <mass value="0.00853198276973456"/>
-      <inertia ixx="2.89328108496468E-06" ixy="-1.57935047237397E-19" ixz="-1.93980378593255E-19" iyy="1.86719750325683E-06" iyz="-1.21858577871576E-06" izz="1.21905238907251E-06"/>
+      <mass value="0.018491"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000009" ixy="-0.000001" ixz="0.000000" iyx="-0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000010"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_outer_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
@@ -1543,20 +1551,20 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_outer_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
   <link name="gripper_left_right_outer_finger">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.00030115855001899 0.0373907951953854 -0.0208027427000385"/>
-      <mass value="0.022614240507152"/>
-      <inertia ixx="1.52518312458174E-05" ixy="9.76583423954399E-10" ixz="-5.43838577022588E-10" iyy="6.17694243867776E-06" iyz="6.78636130740228E-06" izz="1.16494917907219E-05"/>
+      <mass value="0.027309"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000003" ixy="-0.000002" ixz="0.000000" iyx="-0.000002" iyy="0.000021" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000020"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_outer_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -1565,7 +1573,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_outer_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -1574,14 +1582,14 @@
   </gazebo>
   <link name="gripper_left_right_inner_finger">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.000299999999999317 0.0160078233491243 -0.0136945669206257"/>
-      <mass value="0.0104003125914103"/>
-      <inertia ixx="2.71909453810972E-06" ixy="1.35402465472579E-21" ixz="-7.1817349065269E-22" iyy="7.69100314106116E-07" iyz="6.74715432769696E-07" izz="2.30315190420171E-06"/>
+      <mass value="0.019555"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000002" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000006"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_inner_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -1590,7 +1598,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_inner_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -1617,7 +1625,7 @@
     <kd>100.0</kd>
     <fdir1>1 0 0</fdir1>
     <maxVel>0.0</maxVel>
-    <minDepth>0.01</minDepth>
+    <minDepth>0.02</minDepth>
     <maxContacts>10</maxContacts>
     <material>Gazebo/DarkGrey</material>
   </gazebo>
@@ -1625,32 +1633,37 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <box size="0.027 0.065 0.0075"/>
+        <box size="0.022 0.00635 0.0375"/>
       </geometry>
       <material name="">
-        <color rgba="0.9 0.9 0.9 1"/>
+        <color rgba="0. 0. 0. 1"/>
       </material>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <box size="0.03 0.07 0.0075"/>
+        <box size="0.022 0.00635 0.0375"/>
       </geometry>
       <material name="">
         <color rgba="0.9 0.0 0.0 1"/>
       </material>
     </collision>
+    <inertial>
+      <mass value="0.019555"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000002" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000006"/>
+    </inertial>
   </link>
   <link name="gripper_left_right_inner_knuckle">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.000123011831763771 0.0507850843201817 0.00103968640075166"/>
-      <mass value="0.0271177346495152"/>
-      <inertia ixx="2.61910379223783E-05" ixy="-2.43616858946494E-07" ixz="-6.37789906117123E-09" iyy="2.8270243746167E-06" iyz="-5.37200748039765E-07" izz="2.83695868220296E-05"/>
+      <mass value="0.029951"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000039" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000035"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_inner_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -1659,7 +1672,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_inner_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -1673,10 +1686,50 @@
     <minDepth>0.01</minDepth>
     <material>Gazebo/DarkGrey</material>
   </gazebo>
+  <link name="gripper_left_left_outer_finger_dummy_mimic_link"/>
+  <joint name="gripper_left_left_outer_finger_joint_mimic" type="fixed">
+    <parent link="gripper_left_base_link"/>
+    <child link="gripper_left_left_outer_finger_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_left_left_inner_finger_dummy_mimic_link"/>
+  <joint name="gripper_left_left_inner_finger_joint_mimic" type="fixed">
+    <parent link="gripper_left_base_link"/>
+    <child link="gripper_left_left_inner_finger_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_left_left_inner_finger_pad_dummy_mimic_link"/>
+  <joint name="gripper_left_left_inner_finger_pad_joint_mimic" type="fixed">
+    <parent link="gripper_left_base_link"/>
+    <child link="gripper_left_left_inner_finger_pad_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_left_left_inner_knuckle_dummy_mimic_link"/>
+  <joint name="gripper_left_left_inner_knuckle_joint_mimic" type="fixed">
+    <parent link="gripper_left_base_link"/>
+    <child link="gripper_left_left_inner_knuckle_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_left_right_outer_finger_dummy_mimic_link"/>
+  <joint name="gripper_left_right_outer_finger_joint_mimic" type="fixed">
+    <parent link="gripper_left_base_link"/>
+    <child link="gripper_left_right_outer_finger_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_left_right_inner_finger_dummy_mimic_link"/>
+  <joint name="gripper_left_right_inner_finger_joint_mimic" type="fixed">
+    <parent link="gripper_left_base_link"/>
+    <child link="gripper_left_right_inner_finger_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_left_right_inner_finger_pad_dummy_mimic_link"/>
+  <joint name="gripper_left_right_inner_finger_pad_joint_mimic" type="fixed">
+    <parent link="gripper_left_base_link"/>
+    <child link="gripper_left_right_inner_finger_pad_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_left_right_inner_knuckle_dummy_mimic_link"/>
+  <joint name="gripper_left_right_inner_knuckle_joint_mimic" type="fixed">
+    <parent link="gripper_left_base_link"/>
+    <child link="gripper_left_right_inner_knuckle_dummy_mimic_link"/>
+  </joint>
   <joint name="gripper_left_base_joint" type="fixed">
     <parent link="gripper_left_coupler_link"/>
     <child link="gripper_left_base_link"/>
-    <origin rpy="0 0 2.124" xyz="0 0 0.027"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0312"/>
   </joint>
   <joint name="gripper_left_coupler_joint" type="fixed">
     <parent link="arm_left_tool_link"/>
@@ -1684,11 +1737,11 @@
     <origin rpy="1.5707963267948966 0.0 1.5707963267948966" xyz="0 0 0"/>
   </joint>
   <joint name="gripper_left_finger_joint" type="revolute">
-    <origin rpy="2.2957963267948966 0 0" xyz="0 -0.030601 0.054905"/>
+    <origin rpy="0 0 3.141592653589793" xyz="0 -0.0306011 0.054904"/>
     <parent link="gripper_left_base_link"/>
     <child link="gripper_left_left_outer_knuckle"/>
-    <axis xyz="-1 0 0"/>
-    <limit effort="0.12" lower="0" upper="0.7" velocity="2"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="0.1" lower="0" upper="0.8" velocity="2"/>
     <dynamics damping="0.03"/>
   </joint>
   <gazebo reference="gripper_left_finger_joint">
@@ -1696,65 +1749,71 @@
     <provideFeedback>1</provideFeedback>
   </gazebo>
   <joint name="gripper_left_left_outer_finger_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0 0.01821998610742 0.0260018192872234"/>
+    <origin rpy="0 0 0" xyz="0 0.0315 -0.0041"/>
     <parent link="gripper_left_left_outer_knuckle"/>
     <child link="gripper_left_left_outer_finger"/>
     <axis xyz="1 0 0"/>
   </joint>
   <joint name="gripper_left_left_inner_knuckle_joint" type="revolute">
-    <origin rpy="2.2957963267948966 0 0.0" xyz="0 -0.0127 0.06142"/>
+    <!-- <origin xyz="0 ${reflect * -0.0127} 0.06142" rpy="${pi / 2 + .725} 0 ${(reflect - 1) * pi / 2}" /> -->
+    <origin rpy="0 0 3.141592653589793" xyz="0 -0.0127 0.06142"/>
     <parent link="gripper_left_base_link"/>
     <child link="gripper_left_left_inner_knuckle"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.8757" upper="0.8757" velocity="2"/>
-    <mimic joint="gripper_left_finger_joint" multiplier="-1" offset="0"/>
+    <limit effort="0.1" lower="0" upper="0.8757" velocity="2"/>
+    <mimic joint="gripper_left_finger_joint" multiplier="1" offset="0"/>
   </joint>
+  <!-- <xacro:gazebo_ros2_control/> -->
   <joint name="gripper_left_left_inner_finger_joint" type="revolute">
-    <origin rpy="-0.725 0 0" xyz="0 0.0817554015893473 -0.0282203446692936"/>
+    <origin rpy="0 0 0" xyz="0 0.0061 0.0471"/>
     <parent link="gripper_left_left_outer_finger"/>
     <child link="gripper_left_left_inner_finger"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.8757" upper="0.8757" velocity="2"/>
-    <mimic joint="gripper_left_finger_joint" multiplier="1" offset="0"/>
+    <limit effort="0.1" lower="-0.8757" upper="0" velocity="2"/>
+    <mimic joint="gripper_left_finger_joint" multiplier="-1" offset="0"/>
   </joint>
+  <!-- <xacro:gazebo_ros2_control/> -->
   <joint name="gripper_left_left_inner_finger_pad_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0 0.0457554015893473 -0.0272203446692936"/>
+    <origin rpy="0 0 0" xyz="0 -0.0220203446692936 0.03242"/>
     <parent link="gripper_left_left_inner_finger"/>
     <child link="gripper_left_left_inner_finger_pad"/>
     <axis xyz="0 0 1"/>
   </joint>
   <joint name="gripper_left_right_outer_knuckle_joint" type="revolute">
-    <origin rpy="2.2957963267948966 0 3.141592653589793" xyz="0 0.030601 0.054905"/>
+    <origin rpy="0 0 0" xyz="0 0.0306011 0.054904"/>
     <parent link="gripper_left_base_link"/>
     <child link="gripper_left_right_outer_knuckle"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.725" upper="0.725" velocity="2"/>
-    <mimic joint="gripper_left_finger_joint" multiplier="-1" offset="0"/>
+    <limit effort="0.1" lower="0" upper="0.81" velocity="2"/>
+    <mimic joint="gripper_left_finger_joint" multiplier="1" offset="0"/>
   </joint>
   <joint name="gripper_left_right_outer_finger_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0 0.01821998610742 0.0260018192872234"/>
+    <origin rpy="0 0 0" xyz="0 0.0315 -0.0041"/>
     <parent link="gripper_left_right_outer_knuckle"/>
     <child link="gripper_left_right_outer_finger"/>
     <axis xyz="1 0 0"/>
   </joint>
   <joint name="gripper_left_right_inner_knuckle_joint" type="revolute">
-    <origin rpy="2.2957963267948966 0 -3.141592653589793" xyz="0 0.0127 0.06142"/>
+    <!-- <origin xyz="0 ${reflect * -0.0127} 0.06142" rpy="${pi / 2 + .725} 0 ${(reflect - 1) * pi / 2}" /> -->
+    <origin rpy="0 0 0.0" xyz="0 0.0127 0.06142"/>
     <parent link="gripper_left_base_link"/>
     <child link="gripper_left_right_inner_knuckle"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.8757" upper="0.8757" velocity="2"/>
-    <mimic joint="gripper_left_finger_joint" multiplier="-1" offset="0"/>
+    <limit effort="0.1" lower="0" upper="0.8757" velocity="2"/>
+    <mimic joint="gripper_left_finger_joint" multiplier="1" offset="0"/>
   </joint>
+  <!-- <xacro:gazebo_ros2_control/> -->
   <joint name="gripper_left_right_inner_finger_joint" type="revolute">
-    <origin rpy="-0.725 0 0" xyz="0 0.0817554015893473 -0.0282203446692936"/>
+    <origin rpy="0 0 0" xyz="0 0.0061 0.0471"/>
     <parent link="gripper_left_right_outer_finger"/>
     <child link="gripper_left_right_inner_finger"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.8757" upper="0.8757" velocity="2"/>
-    <mimic joint="gripper_left_finger_joint" multiplier="1" offset="0"/>
+    <limit effort="0.1" lower="-0.8757" upper="0" velocity="2"/>
+    <mimic joint="gripper_left_finger_joint" multiplier="-1" offset="0"/>
   </joint>
+  <!-- <xacro:gazebo_ros2_control/> -->
   <joint name="gripper_left_right_inner_finger_pad_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0 0.0457554015893473 -0.0272203446692936"/>
+    <origin rpy="0 0 0" xyz="0 -0.0220203446692936 0.03242"/>
     <parent link="gripper_left_right_inner_finger"/>
     <child link="gripper_left_right_inner_finger_pad"/>
     <axis xyz="0 0 1"/>
@@ -1820,7 +1879,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_1_collision.stl" scale="1 -1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_1_collision.dae" scale="1 -1 1"/>
       </geometry>
     </collision>
   </link>
@@ -1851,7 +1910,7 @@
       <!-- <origin xyz="0 0 0" rpy="${180 * deg_to_rad} ${0 * deg_to_rad} ${-90 * deg_to_rad}" /> -->
       <origin rpy="0.0 0.0 0.0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_2_collision.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_2_collision.dae" scale="1 1 1"/>
       </geometry>
     </collision>
   </link>
@@ -1880,7 +1939,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_3_collision.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_3_collision.dae" scale="1 1 1"/>
       </geometry>
     </collision>
   </link>
@@ -1910,7 +1969,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_4_collision.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_4_collision.dae" scale="1 1 1"/>
       </geometry>
     </collision>
   </link>
@@ -1972,7 +2031,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_5_collision-wrist-2017.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_5_collision-wrist-2017.dae" scale="1 1 1"/>
       </geometry>
     </collision>
   </link>
@@ -2001,7 +2060,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/arm/arm_6_collision-wrist-2017.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/arm/arm_6_collision-wrist-2017.dae" scale="1 1 1"/>
       </geometry>
     </collision>
   </link>
@@ -2077,11 +2136,14 @@
     <child link="arm_right_tool_link"/>
     <origin rpy="1.5707963267948966 -1.5707963267948966 3.141592653589793" xyz="0 0 0.0615"/>
   </joint>
+  <!--Dummy joint/link to prevent error with mimic joint
+    See https://github.com/ros-controls/gazebo_ros2_control/issues/173
+    -->
   <link name="gripper_right_base_link">
     <inertial>
-      <origin rpy="0 0 0" xyz="8.625E-08 -4.6583E-06 0.03145"/>
-      <mass value="0.22652"/>
-      <inertia ixx="0.00020005" ixy="-4.2442E-10" ixz="-2.9069E-10" iyy="0.00017832" iyz="-3.4402E-08" izz="0.00013478"/>
+      <mass value="0.636951"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000380" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.001110" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.001171"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
@@ -2106,58 +2168,58 @@
   <joint name="gripper_right_grasping_frame_joint" type="fixed">
     <parent link="gripper_right_base_link"/>
     <child link="gripper_right_grasping_frame"/>
-    <origin rpy="0 -1.5708 0" xyz="0 0 0.14"/>
+    <origin rpy="0 -1.5708 0" xyz="0 0 0.11"/>
   </joint>
   <link name="gripper_right_grasping_frame"/>
   <!-- Grasping frame Y -->
   <joint name="gripper_right_grasping_frame_Y_joint" type="fixed">
     <parent link="gripper_right_base_link"/>
     <child link="gripper_right_grasping_frame_Y"/>
-    <origin rpy="1.5708 0 0" xyz="0 0 0.14"/>
+    <origin rpy="1.5708 0 0" xyz="0 0 0.11"/>
   </joint>
   <link name="gripper_right_grasping_frame_Y"/>
   <!-- Grasping frame Z -->
   <joint name="gripper_right_grasping_frame_Z_joint" type="fixed">
     <parent link="gripper_right_base_link"/>
     <child link="gripper_right_grasping_frame_Z"/>
-    <origin rpy="0 0 0" xyz="0 0 0.14"/>
+    <origin rpy="0 0 0" xyz="0 0 0.11"/>
   </joint>
   <link name="gripper_right_grasping_frame_Z"/>
   <link name="gripper_right_coupler_link">
     <visual>
-      <origin rpy="0 0 0" xyz="0 0 0.0135"/>
+      <origin rpy="3.1416 0 0" xyz="0 0 0.0"/>
       <geometry>
-        <cylinder length="0.027" radius="0.0375"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/pal_robotiq_coupling.stl"/>
       </geometry>
       <material name="">
-        <color rgba="0.09 0.09 0.09 1.0"/>
+        <color rgba="0 0 0 1"/>
       </material>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0.0135"/>
+      <origin rpy="3.1416 0 0" xyz="0 0 0.0"/>
       <geometry>
-        <cylinder length="0.027" radius="0.0375"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/pal_robotiq_coupling.stl"/>
       </geometry>
     </collision>
     <inertial>
-      <mass value="0.10"/>
-      <origin rpy="0 0 0" xyz="0.0 0.0 0.0135"/>
-      <inertia ixx="0.0000412" ixy="0.0" ixz="0.0" iyy="0.0000412" iyz="0.0" izz="0.0000703"/>
+      <mass value="0.2"/>
+      <origin xyz="0.0 0.0 -0.01"/>
+      <inertia ixx="0.000001" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000001"/>
     </inertial>
   </link>
   <gazebo reference="gripper_right_coupler_link">
-    <material>Gazebo/FlatBlack</material>
+    <material>Gazebo/DarkGrey</material>
   </gazebo>
   <link name="gripper_right_left_outer_knuckle">
     <inertial>
-      <origin rpy="0 0 0" xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331"/>
-      <mass value="0.00853198276973456"/>
-      <inertia ixx="2.89328108496468E-06" ixy="-1.57935047237397E-19" ixz="-1.93980378593255E-19" iyy="1.86719750325683E-06" iyz="-1.21858577871576E-06" izz="1.21905238907251E-06"/>
+      <mass value="0.018491"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000009" ixy="-0.000001" ixz="0.000000" iyx="-0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000010"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_outer_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
@@ -2166,20 +2228,20 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_outer_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
   <link name="gripper_right_left_outer_finger">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.00030115855001899 0.0373907951953854 -0.0208027427000385"/>
-      <mass value="0.022614240507152"/>
-      <inertia ixx="1.52518312458174E-05" ixy="9.76583423954399E-10" ixz="-5.43838577022588E-10" iyy="6.17694243867776E-06" iyz="6.78636130740228E-06" izz="1.16494917907219E-05"/>
+      <mass value="0.027309"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000003" ixy="-0.000002" ixz="0.000000" iyx="-0.000002" iyy="0.000021" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000020"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_outer_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -2188,7 +2250,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_outer_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -2197,14 +2259,14 @@
   </gazebo>
   <link name="gripper_right_left_inner_finger">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.000299999999999317 0.0160078233491243 -0.0136945669206257"/>
-      <mass value="0.0104003125914103"/>
-      <inertia ixx="2.71909453810972E-06" ixy="1.35402465472579E-21" ixz="-7.1817349065269E-22" iyy="7.69100314106116E-07" iyz="6.74715432769696E-07" izz="2.30315190420171E-06"/>
+      <mass value="0.019555"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000002" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000006"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_inner_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -2213,7 +2275,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_inner_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -2240,7 +2302,7 @@
     <kd>100.0</kd>
     <fdir1>1 0 0</fdir1>
     <maxVel>0.0</maxVel>
-    <minDepth>0.01</minDepth>
+    <minDepth>0.02</minDepth>
     <maxContacts>10</maxContacts>
     <material>Gazebo/DarkGrey</material>
   </gazebo>
@@ -2248,32 +2310,37 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <box size="0.027 0.065 0.0075"/>
+        <box size="0.022 0.00635 0.0375"/>
       </geometry>
       <material name="">
-        <color rgba="0.9 0.9 0.9 1"/>
+        <color rgba="0. 0. 0. 1"/>
       </material>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <box size="0.03 0.07 0.0075"/>
+        <box size="0.022 0.00635 0.0375"/>
       </geometry>
       <material name="">
         <color rgba="0.9 0.0 0.0 1"/>
       </material>
     </collision>
+    <inertial>
+      <mass value="0.019555"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000002" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000006"/>
+    </inertial>
   </link>
   <link name="gripper_right_left_inner_knuckle">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.000123011831763771 0.0507850843201817 0.00103968640075166"/>
-      <mass value="0.0271177346495152"/>
-      <inertia ixx="2.61910379223783E-05" ixy="-2.43616858946494E-07" ixz="-6.37789906117123E-09" iyy="2.8270243746167E-06" iyz="-5.37200748039765E-07" izz="2.83695868220296E-05"/>
+      <mass value="0.029951"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000039" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000035"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_inner_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -2282,7 +2349,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_inner_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -2298,14 +2365,14 @@
   </gazebo>
   <link name="gripper_right_right_outer_knuckle">
     <inertial>
-      <origin rpy="0 0 0" xyz="-0.000200000000003065 0.0199435877845359 0.0292245259211331"/>
-      <mass value="0.00853198276973456"/>
-      <inertia ixx="2.89328108496468E-06" ixy="-1.57935047237397E-19" ixz="-1.93980378593255E-19" iyy="1.86719750325683E-06" iyz="-1.21858577871576E-06" izz="1.21905238907251E-06"/>
+      <mass value="0.018491"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000009" ixy="-0.000001" ixz="0.000000" iyx="-0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000010"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_outer_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1"/>
@@ -2314,20 +2381,20 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_outer_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_outer_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
   <link name="gripper_right_right_outer_finger">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.00030115855001899 0.0373907951953854 -0.0208027427000385"/>
-      <mass value="0.022614240507152"/>
-      <inertia ixx="1.52518312458174E-05" ixy="9.76583423954399E-10" ixz="-5.43838577022588E-10" iyy="6.17694243867776E-06" iyz="6.78636130740228E-06" izz="1.16494917907219E-05"/>
+      <mass value="0.027309"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000003" ixy="-0.000002" ixz="0.000000" iyx="-0.000002" iyy="0.000021" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000020"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_outer_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -2336,7 +2403,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_outer_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_outer_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -2345,14 +2412,14 @@
   </gazebo>
   <link name="gripper_right_right_inner_finger">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.000299999999999317 0.0160078233491243 -0.0136945669206257"/>
-      <mass value="0.0104003125914103"/>
-      <inertia ixx="2.71909453810972E-06" ixy="1.35402465472579E-21" ixz="-7.1817349065269E-22" iyy="7.69100314106116E-07" iyz="6.74715432769696E-07" izz="2.30315190420171E-06"/>
+      <mass value="0.019555"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000002" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000006"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_inner_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -2361,7 +2428,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_inner_finger.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_inner_finger.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -2388,7 +2455,7 @@
     <kd>100.0</kd>
     <fdir1>1 0 0</fdir1>
     <maxVel>0.0</maxVel>
-    <minDepth>0.01</minDepth>
+    <minDepth>0.02</minDepth>
     <maxContacts>10</maxContacts>
     <material>Gazebo/DarkGrey</material>
   </gazebo>
@@ -2396,32 +2463,37 @@
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <box size="0.027 0.065 0.0075"/>
+        <box size="0.022 0.00635 0.0375"/>
       </geometry>
       <material name="">
-        <color rgba="0.9 0.9 0.9 1"/>
+        <color rgba="0. 0. 0. 1"/>
       </material>
     </visual>
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <box size="0.03 0.07 0.0075"/>
+        <box size="0.022 0.00635 0.0375"/>
       </geometry>
       <material name="">
         <color rgba="0.9 0.0 0.0 1"/>
       </material>
     </collision>
+    <inertial>
+      <mass value="0.019555"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000002" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000006"/>
+    </inertial>
   </link>
   <link name="gripper_right_right_inner_knuckle">
     <inertial>
-      <origin rpy="0 0 0" xyz="0.000123011831763771 0.0507850843201817 0.00103968640075166"/>
-      <mass value="0.0271177346495152"/>
-      <inertia ixx="2.61910379223783E-05" ixy="-2.43616858946494E-07" ixz="-6.37789906117123E-09" iyy="2.8270243746167E-06" iyz="-5.37200748039765E-07" izz="2.83695868220296E-05"/>
+      <mass value="0.029951"/>
+      <origin xyz="0.0 0.0 0.0"/>
+      <inertia ixx="0.000039" ixy="0.000000" ixz="0.000000" iyx="0.000000" iyy="0.000005" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000035"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_140_inner_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/visual/robotiq_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="">
         <color rgba="0.1 0.1 0.1 1"/>
@@ -2430,7 +2502,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_140_inner_knuckle.stl"/>
+        <mesh filename="package://iai_tiago_description/meshes/collision/robotiq_85_inner_knuckle.dae" scale="0.001 0.001 0.001"/>
       </geometry>
     </collision>
   </link>
@@ -2444,10 +2516,50 @@
     <minDepth>0.01</minDepth>
     <material>Gazebo/DarkGrey</material>
   </gazebo>
+  <link name="gripper_right_left_outer_finger_dummy_mimic_link"/>
+  <joint name="gripper_right_left_outer_finger_joint_mimic" type="fixed">
+    <parent link="gripper_right_base_link"/>
+    <child link="gripper_right_left_outer_finger_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_right_left_inner_finger_dummy_mimic_link"/>
+  <joint name="gripper_right_left_inner_finger_joint_mimic" type="fixed">
+    <parent link="gripper_right_base_link"/>
+    <child link="gripper_right_left_inner_finger_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_right_left_inner_finger_pad_dummy_mimic_link"/>
+  <joint name="gripper_right_left_inner_finger_pad_joint_mimic" type="fixed">
+    <parent link="gripper_right_base_link"/>
+    <child link="gripper_right_left_inner_finger_pad_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_right_left_inner_knuckle_dummy_mimic_link"/>
+  <joint name="gripper_right_left_inner_knuckle_joint_mimic" type="fixed">
+    <parent link="gripper_right_base_link"/>
+    <child link="gripper_right_left_inner_knuckle_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_right_right_outer_finger_dummy_mimic_link"/>
+  <joint name="gripper_right_right_outer_finger_joint_mimic" type="fixed">
+    <parent link="gripper_right_base_link"/>
+    <child link="gripper_right_right_outer_finger_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_right_right_inner_finger_dummy_mimic_link"/>
+  <joint name="gripper_right_right_inner_finger_joint_mimic" type="fixed">
+    <parent link="gripper_right_base_link"/>
+    <child link="gripper_right_right_inner_finger_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_right_right_inner_finger_pad_dummy_mimic_link"/>
+  <joint name="gripper_right_right_inner_finger_pad_joint_mimic" type="fixed">
+    <parent link="gripper_right_base_link"/>
+    <child link="gripper_right_right_inner_finger_pad_dummy_mimic_link"/>
+  </joint>
+  <link name="gripper_right_right_inner_knuckle_dummy_mimic_link"/>
+  <joint name="gripper_right_right_inner_knuckle_joint_mimic" type="fixed">
+    <parent link="gripper_right_base_link"/>
+    <child link="gripper_right_right_inner_knuckle_dummy_mimic_link"/>
+  </joint>
   <joint name="gripper_right_base_joint" type="fixed">
     <parent link="gripper_right_coupler_link"/>
     <child link="gripper_right_base_link"/>
-    <origin rpy="0 0 2.090" xyz="0 0 0.027"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0312"/>
   </joint>
   <joint name="gripper_right_coupler_joint" type="fixed">
     <parent link="arm_right_tool_link"/>
@@ -2455,11 +2567,11 @@
     <origin rpy="1.5707963267948966 0.0 1.5707963267948966" xyz="0 0 0"/>
   </joint>
   <joint name="gripper_right_finger_joint" type="revolute">
-    <origin rpy="2.2957963267948966 0 0" xyz="0 -0.030601 0.054905"/>
+    <origin rpy="0 0 3.141592653589793" xyz="0 -0.0306011 0.054904"/>
     <parent link="gripper_right_base_link"/>
     <child link="gripper_right_left_outer_knuckle"/>
-    <axis xyz="-1 0 0"/>
-    <limit effort="0.12" lower="0" upper="0.7" velocity="2"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="0.1" lower="0" upper="0.8" velocity="2"/>
     <dynamics damping="0.03"/>
   </joint>
   <gazebo reference="gripper_right_finger_joint">
@@ -2467,65 +2579,71 @@
     <provideFeedback>1</provideFeedback>
   </gazebo>
   <joint name="gripper_right_left_outer_finger_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0 0.01821998610742 0.0260018192872234"/>
+    <origin rpy="0 0 0" xyz="0 0.0315 -0.0041"/>
     <parent link="gripper_right_left_outer_knuckle"/>
     <child link="gripper_right_left_outer_finger"/>
     <axis xyz="1 0 0"/>
   </joint>
   <joint name="gripper_right_left_inner_knuckle_joint" type="revolute">
-    <origin rpy="2.2957963267948966 0 0.0" xyz="0 -0.0127 0.06142"/>
+    <!-- <origin xyz="0 ${reflect * -0.0127} 0.06142" rpy="${pi / 2 + .725} 0 ${(reflect - 1) * pi / 2}" /> -->
+    <origin rpy="0 0 3.141592653589793" xyz="0 -0.0127 0.06142"/>
     <parent link="gripper_right_base_link"/>
     <child link="gripper_right_left_inner_knuckle"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.8757" upper="0.8757" velocity="2"/>
-    <mimic joint="gripper_right_finger_joint" multiplier="-1" offset="0"/>
+    <limit effort="0.1" lower="0" upper="0.8757" velocity="2"/>
+    <mimic joint="gripper_right_finger_joint" multiplier="1" offset="0"/>
   </joint>
+  <!-- <xacro:gazebo_ros2_control/> -->
   <joint name="gripper_right_left_inner_finger_joint" type="revolute">
-    <origin rpy="-0.725 0 0" xyz="0 0.0817554015893473 -0.0282203446692936"/>
+    <origin rpy="0 0 0" xyz="0 0.0061 0.0471"/>
     <parent link="gripper_right_left_outer_finger"/>
     <child link="gripper_right_left_inner_finger"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.8757" upper="0.8757" velocity="2"/>
-    <mimic joint="gripper_right_finger_joint" multiplier="1" offset="0"/>
+    <limit effort="0.1" lower="-0.8757" upper="0" velocity="2"/>
+    <mimic joint="gripper_right_finger_joint" multiplier="-1" offset="0"/>
   </joint>
+  <!-- <xacro:gazebo_ros2_control/> -->
   <joint name="gripper_right_left_inner_finger_pad_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0 0.0457554015893473 -0.0272203446692936"/>
+    <origin rpy="0 0 0" xyz="0 -0.0220203446692936 0.03242"/>
     <parent link="gripper_right_left_inner_finger"/>
     <child link="gripper_right_left_inner_finger_pad"/>
     <axis xyz="0 0 1"/>
   </joint>
   <joint name="gripper_right_right_outer_knuckle_joint" type="revolute">
-    <origin rpy="2.2957963267948966 0 3.141592653589793" xyz="0 0.030601 0.054905"/>
+    <origin rpy="0 0 0" xyz="0 0.0306011 0.054904"/>
     <parent link="gripper_right_base_link"/>
     <child link="gripper_right_right_outer_knuckle"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.725" upper="0.725" velocity="2"/>
-    <mimic joint="gripper_right_finger_joint" multiplier="-1" offset="0"/>
+    <limit effort="0.1" lower="0" upper="0.81" velocity="2"/>
+    <mimic joint="gripper_right_finger_joint" multiplier="1" offset="0"/>
   </joint>
   <joint name="gripper_right_right_outer_finger_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0 0.01821998610742 0.0260018192872234"/>
+    <origin rpy="0 0 0" xyz="0 0.0315 -0.0041"/>
     <parent link="gripper_right_right_outer_knuckle"/>
     <child link="gripper_right_right_outer_finger"/>
     <axis xyz="1 0 0"/>
   </joint>
   <joint name="gripper_right_right_inner_knuckle_joint" type="revolute">
-    <origin rpy="2.2957963267948966 0 -3.141592653589793" xyz="0 0.0127 0.06142"/>
+    <!-- <origin xyz="0 ${reflect * -0.0127} 0.06142" rpy="${pi / 2 + .725} 0 ${(reflect - 1) * pi / 2}" /> -->
+    <origin rpy="0 0 0.0" xyz="0 0.0127 0.06142"/>
     <parent link="gripper_right_base_link"/>
     <child link="gripper_right_right_inner_knuckle"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.8757" upper="0.8757" velocity="2"/>
-    <mimic joint="gripper_right_finger_joint" multiplier="-1" offset="0"/>
+    <limit effort="0.1" lower="0" upper="0.8757" velocity="2"/>
+    <mimic joint="gripper_right_finger_joint" multiplier="1" offset="0"/>
   </joint>
+  <!-- <xacro:gazebo_ros2_control/> -->
   <joint name="gripper_right_right_inner_finger_joint" type="revolute">
-    <origin rpy="-0.725 0 0" xyz="0 0.0817554015893473 -0.0282203446692936"/>
+    <origin rpy="0 0 0" xyz="0 0.0061 0.0471"/>
     <parent link="gripper_right_right_outer_finger"/>
     <child link="gripper_right_right_inner_finger"/>
     <axis xyz="1 0 0"/>
-    <limit effort="0.12" lower="-0.8757" upper="0.8757" velocity="2"/>
-    <mimic joint="gripper_right_finger_joint" multiplier="1" offset="0"/>
+    <limit effort="0.1" lower="-0.8757" upper="0" velocity="2"/>
+    <mimic joint="gripper_right_finger_joint" multiplier="-1" offset="0"/>
   </joint>
+  <!-- <xacro:gazebo_ros2_control/> -->
   <joint name="gripper_right_right_inner_finger_pad_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0 0.0457554015893473 -0.0272203446692936"/>
+    <origin rpy="0 0 0" xyz="0 -0.0220203446692936 0.03242"/>
     <parent link="gripper_right_right_inner_finger"/>
     <child link="gripper_right_right_inner_finger_pad"/>
     <axis xyz="0 0 1"/>
@@ -2588,7 +2706,7 @@
     <collision>
       <origin rpy="0 0 0.0" xyz="0.0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/head/head_1_collision.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/head/head_1_collision.dae" scale="1 1 1"/>
       </geometry>
       <material name="White"/>
     </collision>
@@ -2625,7 +2743,7 @@
     <collision>
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://iai_tiago_description/meshes/head/head_2_collision.stl" scale="1 1 1"/>
+        <mesh filename="package://iai_tiago_description/meshes/head/head_2_collision.dae" scale="1 1 1"/>
       </geometry>
     </collision>
   </link>
@@ -2655,7 +2773,7 @@
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry>
-          <mesh filename="package://iai_tiago_description/meshes/camera/xtion_pro_live/xtion_pro_live.stl" />
+          <mesh filename="package://iai_tiago_description/meshes/camera/xtion_pro_live/xtion_pro_live.dae" />
         </geometry>
         <material name="Grey">
           <color rgba="0.5 0.5 0.5 1"/>
@@ -2933,25 +3051,25 @@
     </joint>
     <joint name="gripper_left_right_outer_knuckle_joint">
       <param name="mimic">gripper_left_finger_joint</param>
-      <param name="multiplier">-1</param>
+      <param name="multiplier">1</param>
       <param name="offset">0</param>
       <!-- Interfaces are handled automatically on Gazebo and Hardware -->
     </joint>
     <joint name="gripper_left_right_inner_knuckle_joint">
       <param name="mimic">gripper_left_finger_joint</param>
-      <param name="multiplier">-1</param>
+      <param name="multiplier">1</param>
       <param name="offset">0</param>
       <!-- Interfaces are handled automatically on Gazebo and Hardware -->
     </joint>
     <joint name="gripper_left_right_inner_finger_joint">
       <param name="mimic">gripper_left_finger_joint</param>
-      <param name="multiplier">1</param>
+      <param name="multiplier">-1</param>
       <param name="offset">0</param>
       <!-- Interfaces are handled automatically on Gazebo and Hardware -->
     </joint>
     <joint name="gripper_left_left_inner_finger_joint">
       <param name="mimic">gripper_left_finger_joint</param>
-      <param name="multiplier">1</param>
+      <param name="multiplier">-1</param>
       <param name="offset">0</param>
       <!-- Interfaces are handled automatically on Gazebo and Hardware -->
     </joint>
@@ -3089,25 +3207,25 @@
     </joint>
     <joint name="gripper_right_right_outer_knuckle_joint">
       <param name="mimic">gripper_right_finger_joint</param>
-      <param name="multiplier">-1</param>
+      <param name="multiplier">1</param>
       <param name="offset">0</param>
       <!-- Interfaces are handled automatically on Gazebo and Hardware -->
     </joint>
     <joint name="gripper_right_right_inner_knuckle_joint">
       <param name="mimic">gripper_right_finger_joint</param>
-      <param name="multiplier">-1</param>
+      <param name="multiplier">1</param>
       <param name="offset">0</param>
       <!-- Interfaces are handled automatically on Gazebo and Hardware -->
     </joint>
     <joint name="gripper_right_right_inner_finger_joint">
       <param name="mimic">gripper_right_finger_joint</param>
-      <param name="multiplier">1</param>
+      <param name="multiplier">-1</param>
       <param name="offset">0</param>
       <!-- Interfaces are handled automatically on Gazebo and Hardware -->
     </joint>
     <joint name="gripper_right_left_inner_finger_joint">
       <param name="mimic">gripper_right_finger_joint</param>
-      <param name="multiplier">1</param>
+      <param name="multiplier">-1</param>
       <param name="offset">0</param>
       <!-- Interfaces are handled automatically on Gazebo and Hardware -->
     </joint>
